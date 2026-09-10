@@ -1,0 +1,228 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07111f;
+    color: white;
+}
+
+nav {
+    height: 70px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b1728;
+    border-bottom: 1px solid #1d3557;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center,
+        #12345a 0%,
+        #07111f 60%);
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #cbd5e1;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    margin: 5px;
+
+    background: #0284c7;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.btn:hover {
+    background: #0369a1;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #38bdf8;
+}
+
+.features {
+    display: flex;
+    gap: 25px;
+    padding: 60px 8%;
+}
+
+.card {
+    flex: 1;
+    padding: 30px;
+    background: #0d1b2e;
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+}
+
+.card h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+.cipher-container {
+    min-height: calc(100vh - 70px);
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.cipher-container h1 {
+    font-size: 42px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #cbd5e1;
+    margin-bottom: 35px;
+}
+
+.cipher-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+
+    background: #0d1b2e;
+
+    border: 1px solid #1e3a5f;
+    border-radius: 15px;
+
+    text-align: left;
+}
+
+.cipher-box label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 20px;
+
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.cipher-box textarea {
+    width: 100%;
+    min-height: 130px;
+
+    padding: 15px;
+
+    background: #07111f;
+    color: white;
+
+    border: 1px solid #315477;
+    border-radius: 8px;
+
+    resize: vertical;
+
+    font-size: 16px;
+}
+
+.cipher-box textarea:focus,
+.cipher-box input:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.cipher-box input {
+    width: 100%;
+
+    padding: 13px;
+
+    background: #07111f;
+    color: white;
+
+    border: 1px solid #315477;
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+.cipher-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cipher-buttons button {
+    padding: 12px 20px;
+
+    background: #0284c7;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+.cipher-buttons button:hover {
+    background: #0369a1;
+}
+
+.cipher-buttons .clear-button {
+    background: #475569;
+}
+
+.cipher-buttons .clear-button:hover {
+    background: #334155;
+}

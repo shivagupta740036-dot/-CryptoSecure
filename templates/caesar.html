@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caesar Cipher - CryptoSecure</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🔐 CryptoSecure</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/learn">Learn</a>
+        <a href="/tools">Tools</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+
+<section class="cipher-container">
+
+    <h1>🔑 Caesar Cipher</h1>
+
+    <p class="description">
+        Encrypt or decrypt text using the Caesar Cipher.
+    </p>
+
+
+    <div class="cipher-box">
+
+        <label for="message">Enter your message</label>
+
+        <textarea
+            id="message"
+            placeholder="Enter text here..."></textarea>
+
+
+        <label for="shift">Shift Value</label>
+
+        <input
+            type="number"
+            id="shift"
+            value="3"
+            min="0"
+            max="25">
+
+
+        <div class="cipher-buttons">
+
+            <button onclick="encryptCaesar()">
+                🔒 Encrypt
+            </button>
+
+            <button onclick="decryptCaesar()">
+                🔓 Decrypt
+            </button>
+
+            <button onclick="clearCaesar()"
+                    class="clear-button">
+                Clear
+            </button>
+
+        </div>
+
+
+        <label for="result">Result</label>
+
+        <textarea
+            id="result"
+            readonly
+            placeholder="Your result will appear here..."></textarea>
+
+    </div>
+
+</section>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
