@@ -5,7 +5,6 @@ from config import Config
 from extensions import db
 from models import User, History
 
-
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
@@ -36,9 +35,7 @@ def create_app():
 
     return app
 
-
 app = create_app()
-
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
