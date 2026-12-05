@@ -6,6 +6,7 @@ from extensions import db
 from models import User, History
 from routes.auth import auth_bp, login_manager
 from routes.encryption import encryption_bp
+from routes.signatures import signature_bp
 
 
 def create_app():
@@ -27,6 +28,7 @@ def create_app():
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(encryption_bp)
+    app.register_blueprint(signature_bp)
 
     @app.route("/")
     def home():

@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from flask_login import login_required
 
 from services.aes_service import encrypt_text, decrypt_text
 from services.hash_service import generate_hash
@@ -11,6 +12,7 @@ encryption_bp = Blueprint(
 
 
 @encryption_bp.route("/encrypt-text", methods=["POST"])
+@login_required
 def encrypt_message():
     data = request.get_json(silent=True) or {}
 
@@ -45,6 +47,7 @@ def encrypt_message():
 
 
 @encryption_bp.route("/decrypt-text", methods=["POST"])
+@login_required
 def decrypt_message():
     data = request.get_json(silent=True) or {}
 
@@ -80,6 +83,7 @@ def decrypt_message():
 
 
 @encryption_bp.route("/hash", methods=["POST"])
+@login_required
 def create_hash():
     data = request.get_json(silent=True) or {}
 

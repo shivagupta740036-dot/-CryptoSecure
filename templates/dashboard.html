@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoSecure | Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>🔐 CryptoSecure</h2>
+        <p class="tagline">Your Digital Protection</p>
+
+        <nav>
+            <a class="active" href="/dashboard">Dashboard</a>
+            <a href="#encryption">Text Encryption</a>
+            <a href="#hashing">Hash Generator</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Security Platform 3.0</p>
+            <a href="/api/auth/logout" id="logoutButton">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SECURITY CONTROL CENTER</p>
+                <h1>Dashboard</h1>
+                <p>Protect your digital information with cryptography.</p>
+            </div>
+            <div class="user-badge" id="userName">Loading user...</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="status">● Security tools available</span>
+                <h2>Welcome to CryptoSecure</h2>
+                <p>Encrypt messages, decrypt protected data and generate secure hashes.</p>
+            </div>
+            <div class="welcome-icon">🛡️</div>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>Encryption</span>
+                <h3>AES-256-GCM</h3>
+                <p>Authenticated encryption</p>
+            </article>
+            <article class="stat-card">
+                <span>Hashing</span>
+                <h3>SHA-256 / 512</h3>
+                <p>Data integrity tools</p>
+            </article>
+            <article class="stat-card">
+                <span>Key Derivation</span>
+                <h3>Scrypt</h3>
+                <p>Password-based key derivation</p>
+            </article>
+        </section>
+
+        <section class="tool-section" id="encryption">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CRYPTOGRAPHY TOOLS</p>
+                    <h2>Text Encryption</h2>
+                </div>
+            </div>
+
+            <div class="tool-grid">
+                <article class="tool-card">
+                    <h3>🔒 Encrypt Message</h3>
+                    <p>Turn readable text into protected encrypted data.</p>
+
+                    <label for="plainText">Your message</label>
+                    <textarea id="plainText" placeholder="Enter your private message..."></textarea>
+
+                    <label for="encryptPassword">Encryption password</label>
+                    <input id="encryptPassword" type="password" placeholder="Minimum 12 characters">
+
+                    <button id="encryptButton">Encrypt Message</button>
+                    <label for="encryptedOutput">Encrypted data</label>
+                    <textarea id="encryptedOutput" readonly placeholder="Encrypted output appears here..."></textarea>
+                    <button class="secondary" id="copyEncrypted">Copy Encrypted Data</button>
+                </article>
+
+                <article class="tool-card">
+                    <h3>🔓 Decrypt Message</h3>
+                    <p>Restore your original message using the correct password.</p>
+
+                    <label for="encryptedInput">Encrypted JSON data</label>
+                    <textarea id="encryptedInput" placeholder="Paste your complete encrypted JSON..."></textarea>
+
+                    <label for="decryptPassword">Encryption password</label>
+                    <input id="decryptPassword" type="password" placeholder="Enter the same password">
+
+                    <button id="decryptButton">Decrypt Message</button>
+                    <label for="decryptedOutput">Original message</label>
+                    <textarea id="decryptedOutput" readonly placeholder="Decrypted message appears here..."></textarea>
+                </article>
+            </div>
+        </section>
+
+        <section class="tool-section" id="hashing">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DATA INTEGRITY</p>
+                    <h2>Hash Generator</h2>
+                </div>
+            </div>
+
+            <article class="tool-card">
+                <label for="hashText">Enter text</label>
+                <textarea id="hashText" placeholder="Enter text to generate its hash..."></textarea>
+
+                <label for="hashAlgorithm">Hash algorithm</label>
+                <select id="hashAlgorithm">
+                    <option value="sha256">SHA-256</option>
+                    <option value="sha512">SHA-512</option>
+                </select>
+
+                <button id="hashButton">Generate Hash</button>
+
+                <label for="hashOutput">Generated hash</label>
+                <textarea id="hashOutput" readonly placeholder="Your hash appears here..."></textarea>
+                <button class="secondary" id="copyHash">Copy Hash</button>
+            </article>
+        </section>
+
+        <footer id="about">
+            <p>CryptoSecure 3.0 · Built for learning and digital protection</p>
+            <p>Never share your encryption passwords or private keys.</p>
+        </footer>
+    </main>
+</div>
+
+<div id="notification" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
