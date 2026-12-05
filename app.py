@@ -4,30 +4,41 @@ from pathlib import Path
 from config import Config
 from extensions import db
 from models import User, History
+from routes.auth import auth_bp, login_manager
+
 
 def create_app():
+
     app = Flask(__name__)
     app.config.from_object(Config)
 
     Path("database").mkdir(exist_ok=True)
 
+    app.config.update(
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=not app.debug
+    )
+
     db.init_app(app)
+
+    login_manager.init_app(app)
+
+    app.register_blueprint(auth_bp)
 
     @app.route("/")
     def home():
-        return """
-        <h1>CryptoSecure 2.0</h1>
-        <h2>Advanced Cryptography Platform</h2>
-        <p>Backend and database are running!</p>
-        """
+        return jsonify({
+            "name": "CryptoSecure",
+            "version": "2.0",
+            "status": "running"
+        })
 
     @app.route("/api/health")
     def health():
         return jsonify({
             "status": "success",
-            "message": "CryptoSecure API is running",
-            "database": "connected",
-            "version": "2.0"
+            "message": "CryptoSecure API is running"
         })
 
     with app.app_context():
@@ -35,7 +46,9 @@ def create_app():
 
     return app
 
+
 app = create_app()
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
